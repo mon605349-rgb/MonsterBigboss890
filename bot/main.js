@@ -129,6 +129,19 @@ async function handleMessage(api, event) {
     );
     return;
   }
+  
+  if (body === "ابتايم") {
+      if (!isAdmin(senderID)) return;
+      const cmd = commands.get("ابتايم");
+      if (cmd) {
+        cmd
+          .execute(api, event)
+          .catch((e) =>
+            console.error("[MON] خطأ في أمر ابتايم:", e.message || e),
+          );
+      }
+      return;
+    
   if (body.startsWith('يوت ')) {
     if (!isCommandEnabled('يوت')) return;
     const cmd = commands.get('يوت');
