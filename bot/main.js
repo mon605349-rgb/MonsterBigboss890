@@ -140,6 +140,22 @@ async function handleMessage(api, event) {
     }
     return;
   }
+  
+    // أمر إضافة عضو إلى المجموعة — للمشرفين فقط
+  if (body.startsWith('إضافة ')) {
+    if (!isAdmin(senderID)) return;
+    if (!isCommandEnabled('إضافة')) return;
+
+    const cmd = commands.get('إضافة');
+
+    if (cmd) {
+      cmd.execute(api, event).catch(e =>
+        console.error('[مستر] خطأ في إضافة العضو:', e.message || e)
+      );
+    }
+
+    return;
+  }
     
   if (body.startsWith('يوت ')) {
     if (!isCommandEnabled('يوت')) return;
